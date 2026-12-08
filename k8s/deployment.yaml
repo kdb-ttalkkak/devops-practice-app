@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-practice-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devops-practice-app
+  template:
+    metadata:
+      labels:
+        app: devops-practice-app
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/kdb-ttalkkak/devops-practice-app:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_VERSION
+              value: "v1"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
